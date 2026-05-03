@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PICA AI - Agency Onboarding</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(168, 85, 247, 0.5);
+        }
+
+        .qr-container {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 15px;
+            border: 1px dashed var(--primary);
+        }
+
+        .qr-container img {
+            max-width: 250px;
+            border-radius: 10px;
+            margin: 1rem 0;
+            background: white;
+            padding: 10px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="formContainer">
+        <div class="header">
+            <h1>PICA AI Automation</h1>
+            <p>Daftarkan bisnis Anda dan dapatkan Asisten WhatsApp 24/7 dalam 2 menit.</p>
+        </div>
+
+        <form id="onboardingForm">
+            <div class="form-group">
+                <label for="waNumber">Nomor WhatsApp Bisnis (AI Akan Menjawab di Sini)</label>
+                <input type="text" id="waNumber" required placeholder="Hanya angka, gunakan 08...">
+            </div>
+
+            <div class="form-group">
+                <label for="ownerPhone">Nomor WhatsApp Pribadi Anda (Untuk Notif Order & Laporan)</label>
+                <input type="text" id="ownerPhone" required placeholder="Hanya angka, gunakan 08...">
+            </div>
+
+            <div class="form-group">
+                <label for="businessName">Nama Bisnis</label>
+                <input type="text" id="businessName" required placeholder="Budi Dental Clinic">
+            </div>
+
+            <div class="form-group">
+                <label for="niche">Kategori Bisnis / Industri</label>
+                <input type="text" id="niche" required placeholder="Contoh: Bengkel Motor, Jasa Tukang AC, Toko Roti, dll.">
+            </div>
+
+            <div class="form-group">
+                <label for="brandVoice">Gaya Bahasa (Brand Voice)</label>
+                <textarea id="brandVoice" required placeholder="Contoh: Sopan, ramah, dan profesional. Panggil pelanggan dengan sebutan 'Kak' atau 'Bapak/Ibu'. Jangan terlalu kaku."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="products">Layanan / Produk & Harga (Singkat)</label>
+                <textarea id="products" required placeholder="1. Tambal Gigi (Mulai Rp300rb)&#10;2. Cabut Gigi (Mulai Rp400rb)&#10;3. Konsultasi (Gratis)"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Deploy AI Saya Sekarang</button>
+        </form>
+
+        <div class="loading" id="loadingIndicator">
+            Merakit Otak AI... Mohon tunggu.
+        </div>
+    </div>
+
+    <div class="container qr-container" id="qrContainer">
+        <div class="header">
+            <h1>Scan & Aktifkan</h1>
+            <p>AI Anda sudah siap. Silakan scan QR Code ini dari WhatsApp bisnis Anda (Linked Devices).</p>
+        </div>
+        <div id="qrImageWrapper">
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Memuat QR Code...</p>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 1rem;">
+            Setelah scan, AI akan otomatis online dalam 5 detik.
+        </p>
+    </div>
+
+    <script>
+        // Use webhook-test for active development, webhook for production
+        // We will use n8n's webhook URL. Ensure n8n is running.
+        const WEBHOOK_URL = 'http://localhost:5678/webhook/pica-onboarding';
+
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+            e.submitter.disabled = true;
+            e.preventDefault();
+            
+            document.getElementById('loadingIndicator').style.display = 'block';
+
+            const payload = {
+                waNumber: document.getElementById('waNumber').value,
+                ownerPhone: document.getElementById('ownerPhone').value,
+                businessName: document.getElementById('businessName').value,
+                niche: document.getElementById('niche').value,
+                brandVoice: document.getElementById('brandVoice').value,
+                products: document.getElementById('products').value
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Hide form, show QR
+                    document.getElementById('formContainer').style.display = 'none';
+                    document.getElementById('qrContainer').style.display = 'block';
+
+                    // If n8n returns base64 image or direct URL
+                    if (data.qrCodeDataUri) {
+                        document.getElementById('qrImageWrapper').innerHTML = `<img src="${data.qrCodeDataUri}" alt="Scan Me">`;
+                    } else {
+                        document.getElementById('qrImageWrapper').innerHTML = `<p style="color: #ef4444;">Gagal memuat gambar QR dari server.</p>`;
+                    }
+                } else {
+                    alert('Gagal menghubungi server AI. Pastikan webhook n8n aktif.');
+                    e.submitter.disabled = false;
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Terjadi kesalahan jaringan.');
+                e.submitter.disabled = false;
+                document.getElementById('loadingIndicator').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
